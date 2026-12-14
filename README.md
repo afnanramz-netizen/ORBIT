@@ -116,7 +116,7 @@ no wall-clock time, fonts gated by `delayRender`. Measured: 30 frames rendered a
 
 ## Licences & credits
 
-**Code:** no licence file is included, so all rights are reserved by default — add a `LICENSE` file if you want others to reuse it. Fonts: SIL OFL 1.1 (`public/fonts/licenses`). Planet textures: Solar System Scope (CC BY 4.0). Deep-space photography:
+**Code:** MIT — see [`LICENSE`](LICENSE). The MIT licence covers this project's own source code and original design work only; it does **not** relicense the third-party material below, which keeps its own licence and attribution requirements (note that the rendered film includes the CC BY textures and photograph, so redistributing it requires the credits shown in its closing titles). Fonts: SIL OFL 1.1 (`public/fonts/licenses`). Planet textures: Solar System Scope (CC BY 4.0). Deep-space photography:
 NASA/ESA public domain, plus Andromeda by Adam Evans (**CC BY 2.0** — not NASA). Full table in `docs/CREDITS.md`; the closing titles credit them on screen.
 
 ## Honesty about content

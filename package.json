@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "ORBIT \u2014 Space Exploration. A cinematic 3D UI/UX motion design film, composed in Remotion.",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "studio": "bash scripts/remotion.sh studio src/index.ts",
