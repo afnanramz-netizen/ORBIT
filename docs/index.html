@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ORBIT — a cinematic UI/UX motion design film</title>
+  <meta name="description" content="ORBIT is a 90-second motion design film that designs a premium space-exploration product: eight scenes of interface, photographic 3D worlds and a synthesised score. Built with Remotion, React, Three.js and GSAP." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ORBIT — Explore Beyond what you know" />
+  <meta property="og:description" content="A 90-second cinematic UI/UX motion design film: space-exploration interface design, photographic 3D worlds, original score." />
+  <meta property="og:image" content="https://afnanramz-netizen.github.io/ORBIT/media/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://afnanramz-netizen.github.io/ORBIT/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ORBIT — a cinematic UI/UX motion design film" />
+  <meta name="twitter:image" content="https://afnanramz-netizen.github.io/ORBIT/media/og.jpg" />
+  <meta name="theme-color" content="#02040A" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2302040A'/%3E%3Ccircle cx='50' cy='50' r='19' fill='none' stroke='%23F3F6FB' stroke-width='5'/%3E%3Cg transform='rotate(-22 50 50)'%3E%3Cpath d='M 7 50 A 43 15 0 0 0 93 50' fill='none' stroke='%23F3F6FB' stroke-width='5'/%3E%3C/g%3E%3Ccircle cx='83' cy='48' r='5' fill='%23F2B462'/%3E%3C/svg%3E" />
+  <style>
+    @font-face { font-family: "Archivo"; src: url("assets/fonts/archivo-latin-wdth-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+    @font-face { font-family: "Geist"; src: url("assets/fonts/geist-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Geist Mono"; src: url("assets/fonts/geist-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
+    @font-face { font-family: "Instrument Serif"; src: url("assets/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-style: normal; font-display: swap; }
+
+    :root {
+      --space: #02040A; --void: #050A16; --navy: #0B1A3A;
+      --blue: #4DA3FF; --blue-b: #8FCBFF; --silver: #C9D2DE; --muted: #8E9AAD; --quiet: rgba(243,246,251,.42);
+      --white: #F3F6FB; --amber: #F2B462; --line: rgba(190,215,255,.14); --line-s: rgba(190,215,255,.26);
+      --display: "Archivo", system-ui, sans-serif; --ui: "Geist", system-ui, sans-serif;
+      --mono: "Geist Mono", ui-monospace, monospace; --serif: "Instrument Serif", Georgia, serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--white); font-family: var(--ui); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+      background: radial-gradient(130% 80% at 18% -8%, var(--navy) 0%, var(--void) 48%, var(--space) 100%) fixed, var(--space);
+    }
+    a { color: inherit; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 28px; }
+    .mono { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 12px; color: var(--blue); }
+    .eyebrow::before { content: ""; width: 18px; height: 1px; background: currentColor; opacity: .8; }
+
+    /* header */
+    header { display: flex; align-items: center; justify-content: space-between; padding: 26px 0; }
+    .brand { display: flex; align-items: center; gap: 16px; text-decoration: none; }
+    .brand span { font-family: var(--display); font-weight: 300; font-stretch: 125%; font-size: 20px; letter-spacing: .5em; padding-left: .1em; }
+    nav { display: flex; gap: 12px; }
+    .pill { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line-s); background: rgba(190,215,255,.05); backdrop-filter: blur(14px); text-decoration: none; font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; transition: background .25s, border-color .25s; }
+    .pill:hover { background: rgba(190,215,255,.12); border-color: rgba(190,215,255,.45); }
+    .pill.primary { background: var(--white); color: var(--space); border-color: transparent; box-shadow: 0 14px 40px -14px rgba(143,203,255,.6); }
+    .pill.primary:hover { background: #fff; }
+
+    /* hero */
+    .hero { padding: 38px 0 14px; text-align: center; }
+    h1 { margin: 18px 0 0; font-family: var(--display); font-weight: 300; font-stretch: 118%; letter-spacing: -.03em; line-height: .98; font-size: clamp(44px, 8vw, 104px); }
+    h1 em { display: block; font-family: var(--serif); font-style: italic; font-weight: 400; font-stretch: 100%; color: var(--blue-b); letter-spacing: -.02em; font-size: 1.28em; line-height: 1.02; }
+    .lede { max-width: 700px; margin: 26px auto 0; color: rgba(243,246,251,.72); font-size: clamp(17px, 2vw, 21px); }
+
+    .player { position: relative; margin: 44px auto 0; max-width: 1120px; border-radius: 26px; padding: 1px; background: linear-gradient(155deg, rgba(255,255,255,.34), rgba(190,215,255,.08) 40%, rgba(120,170,255,.22)); box-shadow: 0 50px 120px -30px rgba(0,0,0,.8), 0 0 90px -30px rgba(77,163,255,.35); }
+    .player video { display: block; width: 100%; aspect-ratio: 16/9; border-radius: 25px; background: #000; }
+    .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .facts li { padding: 7px 16px; border: 1px solid var(--line); border-radius: 999px; color: var(--silver); background: rgba(190,215,255,.04); }
+    .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 30px 0 0; }
+    .cta .pill { height: 54px; padding: 0 30px; font-size: 13px; }
+
+    /* sections */
+    section { padding: 92px 0 0; }
+    h2 { margin: 14px 0 0; font-family: var(--display); font-weight: 300; font-stretch: 114%; letter-spacing: -.025em; line-height: 1.05; font-size: clamp(32px, 4.6vw, 54px); }
+    h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; font-stretch: 100%; color: var(--blue-b); }
+    .sub { max-width: 640px; margin: 16px 0 0; color: rgba(243,246,251,.66); }
+
+    .scenes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
+    .scene { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: rgba(8,16,36,.6); transition: transform .35s cubic-bezier(.16,1,.3,1), border-color .3s; }
+    .scene:hover { transform: translateY(-4px); border-color: var(--line-s); }
+    .scene img { display: block; width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+    .scene div { padding: 16px 18px 20px; }
+    .scene .n { color: var(--blue); }
+    .scene h3 { margin: 6px 0 6px; font-family: var(--display); font-weight: 400; font-stretch: 108%; font-size: 21px; letter-spacing: -.01em; }
+    .scene p { margin: 0; font-size: 14.5px; line-height: 1.5; color: rgba(243,246,251,.62); }
+    .scene .t { color: var(--quiet); margin-left: 8px; }
+
+    .boards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+    .boards figure { margin: 0; }
+    .boards img { width: 100%; display: block; border-radius: 16px; border: 1px solid var(--line); }
+    .boards figcaption { margin-top: 12px; color: var(--muted); }
+
+    .built { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 36px; }
+    .card { padding: 26px; border-radius: 22px; border: 1px solid var(--line); background: linear-gradient(165deg, rgba(150,190,255,.07), rgba(8,16,36,.55)); }
+    .card h3 { margin: 0 0 10px; font-family: var(--display); font-weight: 400; font-stretch: 108%; font-size: 21px; }
+    .card p { margin: 0; color: rgba(243,246,251,.64); font-size: 15.5px; }
+    .stack { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+    .stack span { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--silver); font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
+    .note { margin-top: 36px; padding: 20px 24px; border-radius: 18px; border: 1px solid rgba(242,180,98,.28); background: rgba(242,180,98,.05); color: rgba(243,246,251,.74); font-size: 15px; }
+    .note b { color: var(--amber); font-weight: 500; }
+
+    footer { margin-top: 96px; padding: 34px 0 54px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 18px 36px; justify-content: space-between; color: var(--muted); font-size: 14px; }
+    footer a { color: var(--silver); text-decoration-color: var(--line-s); text-underline-offset: 4px; }
+
+    @media (max-width: 960px) { .scenes { grid-template-columns: repeat(2, 1fr); } .boards, .built { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .hero .eyebrow { font-size: 11px; letter-spacing: .12em; } .hero .eyebrow::before { display: none; } .wrap { padding: 0 18px; } nav .pill.secondary { display: none; } .scenes { grid-template-columns: 1fr; } .brand span { letter-spacing: .34em; } }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top" aria-label="ORBIT">
+        <svg viewBox="0 0 100 100" width="46" height="46" aria-hidden="true">
+          <defs><mask id="occ" maskUnits="userSpaceOnUse" x="-50" y="-50" width="200" height="200"><rect x="-50" y="-50" width="200" height="200" fill="#fff"/><circle cx="50" cy="50" r="19.8" fill="#000"/></mask></defs>
+          <g transform="rotate(-22 50 50)" mask="url(#occ)"><path d="M 7 50 A 43 15 0 0 1 93 50" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.8"/></g>
+          <circle cx="50" cy="50" r="19" fill="none" stroke="#F3F6FB" stroke-width="3.4"/>
+          <g transform="rotate(-22 50 50)"><path d="M 7 50 A 43 15 0 0 0 93 50" fill="none" stroke="#F3F6FB" stroke-width="3.4"/></g>
+          <circle cx="82.9" cy="47.8" r="7" fill="#F2B462" opacity=".25"/><circle cx="82.9" cy="47.8" r="3.6" fill="#F2B462"/>
+        </svg>
+        <span>ORBIT</span>
+      </a>
+      <nav>
+        <a class="pill secondary" href="https://github.com/afnanramz-netizen/ORBIT">Source</a>
+        <a class="pill" href="https://github.com/afnanramz-netizen/ORBIT/releases/tag/v1.0.0">Download</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <div class="hero">
+        <span class="eyebrow mono">Cinematic UI/UX motion design film</span>
+        <h1>Explore Beyond <em>what you know.</em></h1>
+        <p class="lede">A 90-second film that designs a premium space-exploration product — eight scenes of interface, photographic 3D worlds and an original score, rendered frame by frame.</p>
+
+        <div class="player">
+          <video controls preload="metadata" playsinline poster="media/poster.jpg" aria-label="ORBIT — the complete 90 second film">
+            <source src="media/ORBIT-720p.mp4" type="video/mp4" />
+            Your browser can't play this video. <a href="https://github.com/afnanramz-netizen/ORBIT/releases/tag/v1.0.0">Download it here</a>.
+          </video>
+        </div>
+
+        <ul class="facts mono">
+          <li>90 s</li><li>8 scenes</li><li>60 fps</li><li>5,400 frames</li><li>Original score</li>
+        </ul>
+        <div class="cta">
+          <a class="pill primary" href="https://github.com/afnanramz-netizen/ORBIT/releases/download/v1.0.0/ORBIT-Final.mp4">Download 1080p60 ↓</a>
+          <a class="pill" href="https://github.com/afnanramz-netizen/ORBIT">View the source code ↗</a>
+        </div>
+      </div>
+
+      <section id="scenes">
+        <span class="eyebrow mono">The film</span>
+        <h2>Eight scenes, <em>one continuous journey.</em></h2>
+        <p class="sub">Circular reveals, depth pushes and a fade through black carry the viewer from orbit to the home screen, across the solar system, down to four worlds, and out to the deep sky.</p>
+        <div class="scenes">
+          <article class="scene"><img loading="lazy" src="media/scene-1.jpg" alt="Earth rising behind the ORBIT headline"/><div><span class="n mono">01</span><span class="t mono">0:00</span><h3>Opening</h3><p>The mark draws itself in the dark; the camera falls toward a photographic Earth.</p></div></article>
+          <article class="scene"><img loading="lazy" src="media/scene-2.jpg" alt="The ORBIT home screen"/><div><span class="n mono">02</span><span class="t mono">0:08</span><h3>Home</h3><p>A circular reveal into the home screen: stats, missions, discoveries, featured planets.</p></div></article>
+          <article class="scene"><img loading="lazy" src="media/scene-3.jpg" alt="Solar system explorer with Saturn selected"/><div><span class="n mono">03</span><span class="t mono">0:20</span><h3>Solar System</h3><p>Eight worlds on live orbits. Select one and the camera flies to it.</p></div></article>
+          <article class="scene"><img loading="lazy" src="media/scene-4.jpg" alt="Planet detail page for Mars"/><div><span class="n mono">04</span><span class="t mono">0:35</span><h3>Planets</h3><p>Earth, Mars, Saturn and Jupiter — each with facts and a signature data visual.</p></div></article>
+          <article class="scene"><img loading="lazy" src="media/scene-5.jpg" alt="Missions interface with a spacecraft"/><div><span class="n mono">05</span><span class="t mono">0:50</span><h3>Missions</h3><p>A procedurally modelled spacecraft, mission cards and a launch countdown.</p></div></article>
+          <article class="scene"><img loading="lazy" src="media/scene-6.jpg" alt="Satellite tracking over Earth at night"/><div><span class="n mono">06</span><span class="t mono">1:02</span><h3>Tracking</h3><p>Orbits over a night-side Earth with footprints, ground tracks and telemetry.</p></div></article>
+          <article class="scene"><img loading="lazy" src="media/scene-7.jpg" alt="Editorial discoveries spread with a Hubble nebula"/><div><span class="n mono">07</span><span class="t mono">1:13</span><h3>Discoveries</h3><p>An editorial spread of Hubble photography and a procedural galaxy map.</p></div></article>
+          <article class="scene"><img loading="lazy" src="media/scene-8.jpg" alt="The ORBIT tagline over an Earth horizon"/><div><span class="n mono">08</span><span class="t mono">1:23</span><h3>Closing</h3><p>The mark redraws and the tagline resolves to a final chord.</p></div></article>
+        </div>
+      </section>
+
+      <section id="design">
+        <span class="eyebrow mono">Design</span>
+        <h2>A design system, <em>lit by one Sun.</em></h2>
+        <p class="sub">Deep midnight and space black, a single atmospheric blue, lunar silver, and amber used sparingly. Smoked-glass panels, expanded grotesk display type with an editorial serif, and motion that decelerates like a heavy object in zero-g.</p>
+        <div class="boards">
+          <figure><img loading="lazy" src="media/board-direction.jpg" alt="Creative direction board"/><figcaption class="mono">Creative direction</figcaption></figure>
+          <figure><img loading="lazy" src="media/board-system.jpg" alt="Design system board"/><figcaption class="mono">Design system</figcaption></figure>
+          <figure><img loading="lazy" src="media/board-storyboard.jpg" alt="Storyboard"/><figcaption class="mono">Storyboard</figcaption></figure>
+        </div>
+      </section>
+
+      <section id="built">
+        <span class="eyebrow mono">Craft</span>
+        <h2>Built in code, <em>frame by frame.</em></h2>
+        <div class="built">
+          <div class="card"><h3>Deterministic motion</h3><p>Every frame is a pure function of the frame number — seeded randomness, paused GSAP timelines seeked per frame — so the film renders identically every time.</p></div>
+          <div class="card"><h3>Photographic planets</h3><p>A shared linear-light shader renders Earth's night lights and clouds, Mars, Jupiter and Saturn's ring shadows from real imagery, under one consistent Sun.</p></div>
+          <div class="card"><h3>Original score</h3><p>The soundtrack is synthesised in code and cut to the timeline: a pad bed per scene, bells on interface moments, a whoosh and impact on every transition.</p></div>
+        </div>
+        <div class="stack"><span>Remotion</span><span>React</span><span>TypeScript</span><span>Three.js</span><span>GSAP</span><span>GLSL</span><span>FFmpeg</span></div>
+        <p class="note"><b>Honest labelling.</b> Missions, satellite positions, exploration counters and the galaxy map in the film are illustrative or simulated, and say so on screen. Planet figures are rounded NASA fact-sheet values. Imagery and textures are credited in the film and in the <a href="https://github.com/afnanramz-netizen/ORBIT/blob/main/docs/CREDITS.md">credits file</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 afnanramz-netizen · Code under the <a href="https://github.com/afnanramz-netizen/ORBIT/blob/main/LICENSE">MIT licence</a></span>
+      <span><a href="https://github.com/afnanramz-netizen/ORBIT">GitHub</a> · <a href="https://github.com/afnanramz-netizen/ORBIT/releases/tag/v1.0.0">Release v1.0.0</a> · <a href="https://github.com/afnanramz-netizen/ORBIT/blob/main/docs/CREDITS.md">Credits</a></span>
+    </footer>
+  </div>
+</body>
+</html>

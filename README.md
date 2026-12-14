@@ -5,8 +5,10 @@ A premium 90-second motion-design film (Remotion + React + TypeScript + Three.js
 
 [![ORBIT — watch the film](docs/media/poster.jpg)](https://github.com/afnanramz-netizen/ORBIT/releases/tag/v1.0.0)
 
-**▶ [Watch / download the film](https://github.com/afnanramz-netizen/ORBIT/releases/tag/v1.0.0)** — 90 s · 1920×1080 · 60 fps · H.264 · with a synthesised score.
-The release also includes a light 960×540 preview.
+**▶ [Watch it in your browser →](https://afnanramz-netizen.github.io/ORBIT/)**
+
+**⬇ [Download the film (1080p60)](https://github.com/afnanramz-netizen/ORBIT/releases/tag/v1.0.0)** — 90 s · 1920×1080 · 60 fps · H.264 · with a synthesised score.
+The release also includes a light 960×540 preview. The website plays a 720p web copy (`docs/media/ORBIT-720p.mp4`).
 
 ![Eight scenes of ORBIT](docs/media/overview.jpg)
 
