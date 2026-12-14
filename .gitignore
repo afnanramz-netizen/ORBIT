@@ -1,0 +1,8 @@
+node_modules/
+renders/*
+!renders/.gitkeep
+.DS_Store
+*.log
+
+# generated — regenerate with: npm run audio
+public/audio/*.wav

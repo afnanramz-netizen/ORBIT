@@ -1,0 +1,41 @@
+{
+  "name": "orbit-film",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ORBIT \u2014 Space Exploration. A cinematic 3D UI/UX motion design film, composed in Remotion.",
+  "type": "module",
+  "scripts": {
+    "studio": "bash scripts/remotion.sh studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "boards": "bash scripts/render-boards.sh",
+    "render:test": "bash scripts/render.sh PipelineTest final renders/ORBIT-PipelineTest.mp4",
+    "render:preview": "bash scripts/render.sh ORBIT-Film preview",
+    "render:final": "bash scripts/render.sh ORBIT-Film final",
+    "render:4k": "bash scripts/render.sh ORBIT-Film 4k renders/ORBIT-Final-4K.mp4",
+    "verify": "bash scripts/verify-video.sh renders/ORBIT-Final.mp4",
+    "audio": "node scripts/make-soundtrack.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "5.3.1",
+    "@fontsource-variable/geist": "5.3.1",
+    "@fontsource-variable/geist-mono": "5.3.1",
+    "@fontsource/instrument-serif": "5.3.1",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.549",
+    "@remotion/noise": "4.0.549",
+    "@remotion/paths": "4.0.549",
+    "@remotion/three": "4.0.549",
+    "@remotion/transitions": "4.0.549",
+    "gsap": "3.15.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.549",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.187.0",
+    "typescript": "5.9.3"
+  }
+}
